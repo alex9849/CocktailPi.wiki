@@ -62,7 +62,7 @@ nano application.properties
 ```
 Create a symlink from the cocktailmaker.jar to /etc/init.d:
 ```bash
-sudo ln -s "${WORKING_DIR}"/cocktailmaker.jar /etc/init.d/cocktailmaker
+sudo ln -s /root/cocktailmaker/cocktailmaker.jar /etc/init.d/cocktailmaker
 sudo chmod +x /etc/init.d/cocktailmaker
 ```
 Reload systemctl and add the application to the autostart:
