@@ -98,7 +98,7 @@ apt install --no-install-recommends chromium-browser rpi-chromium-mods libgles2-
 apt install libevent-2.1-7 libvpx6 libgtk-3-common libdbus-glib-1-2
 ```
 
-Configure the auto login:
+Configure the auto login. In case you get asked for the user for which the settings should be applied select the `pi`-user:
 ```bash
 raspi-config
 ```
