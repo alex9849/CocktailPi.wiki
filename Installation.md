@@ -1,4 +1,4 @@
-In order to use the Cocktailmaker we have to install it first. The following instruction has been tested on a RaspberryPi 4 with Raspbian Lite 64 bit!
+To use the Cocktailmaker we have to install it first. The following instruction has been tested on a RaspberryPi 4 with Raspbian Lite 64 bit!
 
 ### Install the database
 The Cocktailmaker uses a postgres database.
@@ -17,12 +17,12 @@ sudo su postgres
 createuser cocktailmaker -P --interactive
 ```
 You have to set a password during the creation process. Remember that password. We need to fill in that password into the application.properties of the Cocktailmaker application.  
-You also have to answer some questions about the permissions for the user. Anwser every question with no (n).  
-Next you have to create a database. In this case I called the database 'cocktailmaker'
+You also have to answer some questions about the permissions for the user. Answer every question with no (n).  
+Next, you have to create a database. In this case, I called the database 'cocktailmaker'
 ```bash
 createdb cocktailmaker
 ```
-Next we have to give your newly created user access to the newly created database.
+Next, we have to give your newly created user access to the newly created database.
 We have to open a SQL-console first:
 ```bash
 psql
@@ -81,7 +81,7 @@ User: `admin`
 Password: `123456`
 
 ### Adding pumps
-At next, you need to add your pumps. Go to 'Administration' -> 'Pumps' and click 'Add pump'. Fill in the form shown. Notice that the field 'BCM-Pin' is not the GPIO-Pin. BCM refers to the 'Broadcom SOC channel' number. The BCM number is the number, that is used inside the chip of the Raspberry Pi and determines the GPIO-Pin that should be used. These numbers may change between different board versions. You can find the mapping in the documentation of your Raspberry Pi board. Read more about the BCM mapping here: https://pi4j.com/getting-started/understanding-the-pins/#overview
+Next, you need to add your pumps. Go to 'Administration' -> 'Pumps' and click 'Add pump'. Fill in the form shown. Notice that the field 'BCM-Pin' is not the GPIO-Pin. BCM refers to the 'Broadcom SOC channel' number. The BCM number is the number, that is used inside the chip of the Raspberry Pi and determines the GPIO-Pin that should be used. These numbers may change between different board versions. You can find the mapping in the documentation of your Raspberry Pi board. Read more about the BCM mapping here: https://pi4j.com/getting-started/understanding-the-pins/#overview
 
 ### Using a touchscreen
 This step is optional. You can control the cocktailmaker through your network. But if you have a touchscreen and want to use it, you might want to follow these steps:  
@@ -103,7 +103,7 @@ raspi-config
 ```
 Go to `System Options` --> `Boot / Auto Login` --> `Console Autologin`  
 
-Next we have to setup openbox:
+Next, we have to setup openbox:
 ```bash
 nano /etc/xdg/openbox/autostart
 ```
@@ -136,7 +136,7 @@ su - pi
 ```bash
 nano /home/pi/.bash_profile
 ```
-Fill in the following content. In case that the file already exists you can just add the content to the end of the file:
+Fill in the following content. In case the file already exists you can just add the content to the end of the file:
 ```bash
 [[ -z $DISPLAY && $XDG_VTNR -eq 1 ]] && startx -- -nocursor
 ```
@@ -147,14 +147,14 @@ sudo reboot
 ```
 
 After some time chromium should open and you should see the login page of the webinterface. You may notice that chromium didn't launch in kiosk mode. That's because we are not done yet. Since we want to use a touchscreen we need to add a virtual keyboard. I decided to use a chrome extension.  
-I tested some extension and thought that [this one works best](https://chrome.google.com/webstore/detail/screen-virtual-keyboard-s/gkiknnlmdgcmhmncldcmmnhhdiakielc).
+I tested some extensions and thought that [this one works best](https://chrome.google.com/webstore/detail/screen-virtual-keyboard-s/gkiknnlmdgcmhmncldcmmnhhdiakielc).
 open the URL within chromium and click `Add to Chrome` and on `Add Extension`. Afterwards a new tab should open where you can configure the extension.
 Set the on-screen size of the keyboard to `1x` and add your language options.
 Then scroll to the bottom of the page and click `Save`.  
 
 In case you found a better solution to get a good working keyboard with auto-hide and show, feel free to contact me!    
 
-SSH into you pi again and sudo to the root user:
+SSH into your pi again and sudo to the root user:
 ```bash
 sudo -i
 ```
