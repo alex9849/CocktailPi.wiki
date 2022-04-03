@@ -4,7 +4,7 @@ To use the Cocktailmaker we have to install it first. The following instruction 
 The Cocktailmaker uses a postgres database.
 You need to install postgres first:
 ```bash
-sudo apt update && apt -yq upgrade
+sudo apt update && sudo apt -yq upgrade
 sudo apt install postgresql
 ```
 
