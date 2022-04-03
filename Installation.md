@@ -80,6 +80,9 @@ The webinterface should be reachable on port 80. You can reach the application t
 User: `admin`  
 Password: `123456`
 
+### Adding pumps
+At next, you need to add your pumps. Go to 'Administration' -> 'Pumps' and click 'Add pump'. Fill in the form shown. Notice that the field 'BCM-Pin' is not the GPIO-Pin. BCM refers to the 'Broadcom SOC channel' number. The BCM number is the number, that is used inside the chip of the Raspberry Pi and determines the GPIO-Pin that should be used. These numbers may change between different board versions. You can find the mapping in the documentation of your Raspberry Pi board. Read more about the BCM mapping here: https://pi4j.com/getting-started/understanding-the-pins/#overview
+
 ### Using a touchscreen
 This step is optional. You can control the cocktailmaker through your network. But if you have a touchscreen and want to use it, you might want to follow these steps:  
 Please login as root:
@@ -143,5 +146,44 @@ Reboot the raspberry now:
 sudo reboot
 ```
 
-After some time chromium should open and you should see the login page of the webinterface. You may notice that chromium didn't launch in kiosk mode. That's because we are not done yet. Since we want to use a touchscreen we need to add a virtual keyboard. I decided to use a chrome extension.
-I tested some extension and thought that this one works best
+After some time chromium should open and you should see the login page of the webinterface. You may notice that chromium didn't launch in kiosk mode. That's because we are not done yet. Since we want to use a touchscreen we need to add a virtual keyboard. I decided to use a chrome extension.  
+I tested some extension and thought that [this one works best](https://chrome.google.com/webstore/detail/screen-virtual-keyboard-s/gkiknnlmdgcmhmncldcmmnhhdiakielc).
+open the URL within chromium and click `Add to Chrome` and on `Add Extension`. Afterwards a new tab should open where you can configure the extension.
+Set the on-screen size of the keyboard to `1x` and add your language options.
+Then scroll to the bottom of the page and click `Save`.  
+
+In case you found a better solution to get a good working keyboard with auto-hide and show, feel free to contact me!    
+
+SSH into you pi again and sudo to the root user:
+```bash
+sudo -i
+```
+Open the openbox config again...:
+```bash
+nano /etc/xdg/openbox/autostart
+```
+... and replace the old content with this new content:
+```bash
+# Disable any form of screen saver / screen blanking / power management
+#xset s off
+#xset s noblank
+#xset -dpms
+
+xset +dpms
+xset s blank
+xset 0 0 120
+
+# Allow quitting the X server with CTRL-ATL-Backspace
+setxkbmap -option terminate:ctrl_alt_bksp
+
+# Start Chromium in kiosk mode
+sed -i 's/"exited_cleanly":false/"exited_cleanly":true/' ~/.config/chromium/'Local State'
+sed -i 's/"exited_cleanly":false/"exited_cleanly":true/; s/"exit_type":"[^"]\+"/"exit_type":"Normal"/' ~/.config/chromium/Default/Preferences
+
+until curl --fail -s http://localhost/; do sleep 1; done && chromium-browser 'http://localhost/' --kiosk --enable-extensions --disable-component-update --check-for-update-interval=31536000 --enable-features=OverlayScrollbar --disable-features=OverscrollHistoryNavigation
+```
+Reboot the pi afterwards:
+```
+reboot
+```
+You are done. Have fun! :)
