@@ -190,7 +190,5 @@ Reboot the pi afterwards:
 ```
 reboot
 ```
-If you want to beautify the statup-process a bit you can use this tutorial to do so:
-[https://florianmuller.com/polish-your-raspberry-pi-clean-boot-splash-screen-video-noconsole-zram](https://florianmuller.com/polish-your-raspberry-pi-clean-boot-splash-screen-video-noconsole-zram)
 
 You are done. Have fun! :)
