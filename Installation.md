@@ -20,4 +20,15 @@ Next you have to create a database. In this case I called the database 'cocktail
 createdb cocktailmaker
 ```
 Next we have to give your newly created user access to the newly created database.
-We have to 
+We have to open a SQL-console first:
+```bash
+psql
+```
+Afterwards we give your user cocktailmaker access to the cocktailmaker database:
+```SQL
+GRANT ALL PRIVILEGES ON DATABASE cocktailmaker TO cocktailmaker;
+```
+We can close the console now:
+```SQL
+exit
+```
