@@ -37,7 +37,7 @@ exit
 ```
 
 ### Install the application
-**Log in as the pi user**
+**Log in as the pi user**  
 The application required some dependencies. We install them first:
 ```bash
 sudo apt update && sudo apt -yq upgrade
