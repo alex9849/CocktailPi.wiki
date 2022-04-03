@@ -49,7 +49,7 @@ sudo -i
 ```
 We need to choose an installation folder. I've chosen `/root/cocktailmaker`:
 ```bash
-mkdir -i /root/cocktailmaker
+mkdir -p /root/cocktailmaker
 cd /root/cocktailmaker
 ```
 Download the application and configuration into the same folder:
