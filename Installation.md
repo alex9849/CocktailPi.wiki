@@ -75,3 +75,65 @@ You can also manually start the cocktailmaker without rebooting:
 ```bash
 service cocktailmaker start
 ```
+
+The webinterface should be reachable on port 80. You can reach the application through the network. The default login credentials are:  
+User: `admin`  
+Password: `123456`
+
+### Using a touchscreen
+This step is optional. You can control the cocktailmaker through your network. But if you have a touchscreen and want to use it, you might want to follow these steps:  
+Please login as root:
+```bash
+sudo -i
+```
+Install the needed dependencies:
+```bash
+apt install --no-install-recommends xserver-xorg x11-xserver-utils xinit openbox
+apt install --no-install-recommends chromium-browser rpi-chromium-mods libgles2-mesa libdbus-glib-1-2 
+# if you use Bullseye
+apt install libevent-2.1-7 libvpx6 libgtk-3-common libdbus-glib-1-2
+```
+
+Configure the auto login:
+```bash
+raspi-config
+```
+Go to `System Options` --> `Boot / Auto Login` --> `Console Autologin`  
+
+Next we have to setup openbox:
+```bash
+nano /etc/xdg/openbox/autostart
+```
+Fill in the following content:
+```bash
+# Disable any form of screen saver / screen blanking / power management
+#xset s off
+#xset s noblank
+#xset -dpms
+
+xset +dpms
+xset s blank
+xset 0 0 120
+
+# Allow quitting the X server with CTRL-ATL-Backspace
+setxkbmap -option terminate:ctrl_alt_bksp
+
+# Start Chromium in kiosk mode
+sed -i 's/"exited_cleanly":false/"exited_cleanly":true/' ~/.config/chromium/'Local State'
+sed -i 's/"exited_cleanly":false/"exited_cleanly":true/; s/"exit_type":"[^"]\+"/"exit_type":"Normal"/' ~/.config/chromium/Default/Preferences
+
+until curl --fail -s http://localhost/; do sleep 1; done && chromium-browser 'http://localhost/' --enable-extensions --kiosk --disable-component-update --check-for-update-interval=31536000 --enable-features=OverlayScrollbar --disable-features=OverscrollHistoryNavigation
+```
+
+Login as the `pi user`...:
+```bash
+su - pi
+```
+... and create a `.bash_profile` file for the pi user:
+```bash
+nano /home/pi/.bash_profile
+```
+Fill in the following content. In case that the file already exists you can just add the content to the end of the file:
+```bash
+[[ -z $DISPLAY && $XDG_VTNR -eq 1 ]] && startx -- -nocursor
+```
