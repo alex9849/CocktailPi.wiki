@@ -151,7 +151,7 @@ I tested some extensions and thought that [this one works best](https://chrome.g
 open the URL within chromium and click `Add to Chrome` and on `Add Extension`. Afterwards a new tab should open where you can configure the extension.
 Set the following options:  
 On-screen keyboard behaviour: Show on-screen keyboard only on active text field  
-Size of on-screen keyboard: 1x  
+Size of on-screen keyboard: 1,5x  
 Language options: Your language  
 Then scroll to the bottom of the page and click `Save`.  
 
