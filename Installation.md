@@ -122,7 +122,7 @@ setxkbmap -option terminate:ctrl_alt_bksp
 sed -i 's/"exited_cleanly":false/"exited_cleanly":true/' ~/.config/chromium/'Local State'
 sed -i 's/"exited_cleanly":false/"exited_cleanly":true/; s/"exit_type":"[^"]\+"/"exit_type":"Normal"/' ~/.config/chromium/Default/Preferences
 
-until curl --fail -s http://localhost/; do sleep 1; done && chromium-browser 'http://localhost/' --enable-extensions --kiosk --disable-component-update --check-for-update-interval=31536000 --enable-features=OverlayScrollbar --disable-features=OverscrollHistoryNavigation
+until curl --fail -s http://localhost/; do sleep 1; done && chromium-browser 'http://localhost/' --enable-extensions --disable-component-update --check-for-update-interval=31536000 --enable-features=OverlayScrollbar --disable-features=OverscrollHistoryNavigation
 ```
 
 Login as the `pi user`...:
@@ -137,3 +137,11 @@ Fill in the following content. In case that the file already exists you can just
 ```bash
 [[ -z $DISPLAY && $XDG_VTNR -eq 1 ]] && startx -- -nocursor
 ```
+
+Reboot the raspberry now:
+```bash
+sudo reboot
+```
+
+After some time chromium should open and you should see the login page of the webinterface. You may notice that chromium didn't launch in kiosk mode. That's because we are not done yet. Since we want to use a touchscreen we need to add a virtual keyboard. I decided to use a chrome extension.
+I tested some extension and thought that this one works best
