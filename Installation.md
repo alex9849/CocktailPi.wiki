@@ -149,7 +149,10 @@ sudo reboot
 After some time chromium should open and you should see the login page of the webinterface. You may notice that chromium didn't launch in kiosk mode. That's because we are not done yet. Since we want to use a touchscreen we need to add a virtual keyboard. I decided to use a chrome extension.  
 I tested some extensions and thought that [this one works best](https://chrome.google.com/webstore/detail/screen-virtual-keyboard-s/gkiknnlmdgcmhmncldcmmnhhdiakielc).
 open the URL within chromium and click `Add to Chrome` and on `Add Extension`. Afterwards a new tab should open where you can configure the extension.
-Set the on-screen size of the keyboard to `1x` and add your language options.
+Set the following options:  
+On-screen keyboard behaviour: Show on-screen keyboard only on active text field  
+Size of on-screen keyboard: 1x  
+Language options: Your language  
 Then scroll to the bottom of the page and click `Save`.  
 
 In case you found a better solution to get a good working keyboard with auto-hide and show, feel free to contact me!    
