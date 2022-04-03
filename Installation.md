@@ -40,7 +40,7 @@ exit
 The application required some dependencies. We install them first:
 ```bash
 sudo apt update && apt -yq upgrade
-sudo apt install default-jdk python python3-pip pigpio python-pigpio python3-pigpio wget alsa-utils python3-pip nano
+sudo apt install default-jdk python python3-pip pigpio python-pigpio python3-pigpio wget alsa-utils python3-pip nano curl
 ```
 Since the cocktailmaker needs to run as root make sure that you are logged in as the root user:
 ```bash
