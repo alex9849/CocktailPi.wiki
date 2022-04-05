@@ -86,7 +86,18 @@ Next, you need to add your pumps. Go to 'Administration' -> 'Pumps' and click 'A
 
 ### Using a touchscreen
 This step is optional. You can control the cocktailmaker through your network. But if you have a touchscreen and want to use it, you might want to follow these steps:  
-Please login as root:
+Please login as pi user and download these files into the folder `/home/pi/wait-for-app-html`:
+```bash
+mkdir -p /home/pi/wait-for-app-html
+cd /home/pi/wait-for-app-html
+wget https://github.com/alex9849/pi-cocktail-maker/releases/latest/download/wait-for-app.tar
+```
+unpack them and delete the tar archive:
+```bash
+tar -xf wait-for-app.tar
+rm wait-for-app.tar
+```
+Sudo to the root user:
 ```bash
 sudo -i
 ```
@@ -126,7 +137,7 @@ setxkbmap -option terminate:ctrl_alt_bksp
 sed -i 's/"exited_cleanly":false/"exited_cleanly":true/' ~/.config/chromium/'Local State'
 sed -i 's/"exited_cleanly":false/"exited_cleanly":true/; s/"exit_type":"[^"]\+"/"exit_type":"Normal"/' ~/.config/chromium/Default/Preferences
 
-until curl --fail -s http://localhost/; do sleep 1; done && chromium-browser 'http://localhost/' --enable-extensions --disable-component-update --check-for-update-interval=31536000 --enable-features=OverlayScrollbar --disable-features=OverscrollHistoryNavigation
+chromium-browser /home/pi/wait-for-app-html/index.html --enable-extensions --disable-component-update --check-for-update-interval=31536000 --enable-features=OverlayScrollbar --disable-features=OverscrollHistoryNavigation
 ```
 
 Login as the `pi user`...:
@@ -184,7 +195,7 @@ setxkbmap -option terminate:ctrl_alt_bksp
 sed -i 's/"exited_cleanly":false/"exited_cleanly":true/' ~/.config/chromium/'Local State'
 sed -i 's/"exited_cleanly":false/"exited_cleanly":true/; s/"exit_type":"[^"]\+"/"exit_type":"Normal"/' ~/.config/chromium/Default/Preferences
 
-until curl --fail -s http://localhost/; do sleep 1; done && chromium-browser 'http://localhost/' --kiosk --enable-extensions --disable-component-update --check-for-update-interval=31536000 --enable-features=OverlayScrollbar --disable-features=OverscrollHistoryNavigation
+chromium-browser /home/pi/wait-for-app-html/index.html --kiosk --enable-extensions --disable-component-update --check-for-update-interval=31536000 --enable-features=OverlayScrollbar --disable-features=OverscrollHistoryNavigation
 ```
 Reboot the pi afterwards:
 ```
