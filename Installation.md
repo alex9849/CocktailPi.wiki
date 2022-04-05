@@ -97,6 +97,8 @@ unpack them and delete the tar archive:
 tar -xf wait-for-app.tar
 rm wait-for-app.tar
 ```
+Note that the wait-for-app folder contains a html file that is shown as long as the real application is in its startup process. In case you've changed the application port, you also have to edit the `url`-constant in your `index.html`-file in the `wait-for-app-html -`folder to match the correct server address and port!  
+
 Sudo to the root user:
 ```bash
 sudo -i
