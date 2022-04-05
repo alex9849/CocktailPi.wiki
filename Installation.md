@@ -88,8 +88,8 @@ Next, you need to add your pumps. Go to 'Administration' -> 'Pumps' and click 'A
 This step is optional. You can control the cocktailmaker through your network. But if you have a touchscreen and want to use it, you might want to follow these steps:  
 Please login as pi user and download these files into the folder `/home/pi/wait-for-app-html`:
 ```bash
-mkdir -p /home/pi/wait-for-app-html
-cd /home/pi/wait-for-app-html
+mkdir -p /home/pi
+cd /home/pi
 wget https://github.com/alex9849/pi-cocktail-maker/releases/latest/download/wait-for-app.tar
 ```
 unpack them and delete the tar archive:
