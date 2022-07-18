@@ -1,4 +1,4 @@
-To use the Cocktailmaker we have to install it first. The following instructions have been tested on a RaspberryPi 4 with _**Raspberry Pi OS Lite 64 bit**_!
+To use the Cocktailmaker we have to install it first. The following instructions have been tested on a _**RaspberryPi 4**_ with _**Raspberry Pi OS Lite 64 bit**_!
 
 ### Install the database
 The Cocktailmaker uses a postgres database.
