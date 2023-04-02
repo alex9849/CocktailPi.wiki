@@ -69,7 +69,9 @@ spring.datasource.url=jdbc:postgresql://localhost:5432/cocktailmaker
 spring.datasource.username=cocktailmaker
 spring.datasource.password=Chang3M3OnPr0duct1on
 ```
-If you've striclty followed the previous tutorial, you only need to exchange the password (here `Chang3M3OnPr0duct1on`) to the password that you've selected as you've created your database user. Example: If you selected the password `TheChangedPassword`, you need to make the following changes. Change the line with `spring.datasource.password=Chang3M3OnPr0duct1on` to `spring.datasource.password=TheChangedPassword`. Afterwards save your configuration file that you are currently editing with `Strg + X` on a german keyboard or `Ctrl + X` on a different one.  
+If you've striclty followed the previous tutorial, you only need to exchange the password (here `Chang3M3OnPr0duct1on`) to the password that you've selected as you've created your database user. Example: If you selected the password `TheChangedPassword`, you need to make the following changes. Change the line with `spring.datasource.password=Chang3M3OnPr0duct1on` to `spring.datasource.password=TheChangedPassword`. Afterwards save your configuration file that you are currently editing with `Strg + X` on a german keyboard or `Ctrl + X` on a different one.
+
+
 Create a symlink from the cocktailmaker.jar to /etc/init.d:
 ```bash
 sudo ln -s /root/cocktailmaker/cocktailmaker.jar /etc/init.d/cocktailmaker
