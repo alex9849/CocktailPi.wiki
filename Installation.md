@@ -8,9 +8,10 @@ sudo apt update && sudo apt -yq upgrade
 sudo apt install postgresql
 ```
 
-Afterwards you can su to the postgres user...:
+Afterwards you can su to the postgres user and go to the home directory...:
 ```bash
 sudo su postgres
+cd ~
 ```
 ...and create a user that the application can use to log into the database. In this case I called the user cocktailmaker:
 ```
@@ -35,6 +36,7 @@ We can close the console now:
 ```SQL
 exit
 ```
+Close your terminal window. (Log out of our pi) 
 
 ### Install the application
 **Log in as the pi user**  
