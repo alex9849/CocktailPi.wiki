@@ -172,7 +172,7 @@ sudo reboot
 ```
 
 After some time chromium should open and you should see the login page of the webinterface. You may notice that chromium didn't launch in kiosk mode. That's because we are not done yet. Since we want to use a touchscreen we need to add a virtual keyboard. I decided to use a chrome extension.  
-I tested some extensions and couldn't find one that was compatible with the webinterface and included an autoshow/hide feature. So I wrote one. You can find it here https://chrome.google.com/webstore/detail/chrome-simple-keyboard/cjabmkimbcmhhepelfhjhbhonnapiipj.
+I tested some extensions and couldn't find one that was compatible with the webinterface and included an autoshow/hide feature. So I wrote one. You can find it here https://chrome.google.com/webstore/detail/chrome-simple-keyboard/cjabmkimbcmhhepelfhjhbhonnapiipj. (Or this URL, if you don't want to copy the previous one: https://bit.ly/3nIbay8)
 Open the URL within chromium and click `Add to Chrome` and on `Add Extension`. Afterwards you can configure the extension in within it's options. You can only select the keyboard language. I added english and german. Click `Save` afterwards.
 
 SSH into your pi again and sudo to the root user:
