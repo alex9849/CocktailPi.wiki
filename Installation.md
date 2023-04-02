@@ -208,4 +208,4 @@ Reboot the pi afterwards:
 reboot
 ```
 
-You are done. Have fun! :)
+You are done. Have fun! If you like the project, please consider staring it. :)
