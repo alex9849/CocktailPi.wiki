@@ -1,1 +1,1 @@
-Welcome to the pi-cocktail-maker wiki!
+Welcome to the CocktailPi wiki!
